@@ -24,7 +24,18 @@ Once you've added the reference, the next step is to add your merchant account c
 That's it! your application is now configured to connect to iWallet.
 
 ## Using The Library
-To actually make send a request to iWallet, just create a new instance of the PayliveConnector class and call the appropriate method. For example, to get a new payment token you would write the following code:
+To actually make send a request to iWallet, just create a new instance of the PayliveConnector class and call the appropriate method. For example, to get a new payment token, yo first convert your order details into an array of order items like so:
+
+    OrderItem item = new OrderItem();
+    item.ItemCode = "001";
+    item.ItemName = "Test Item";
+    item.Quantity = 1;
+    item.SubTotal = amount;
+    item.UnitPrice = amount;
+            
+    OrderItem[] items = { item };
+
+Then, you call the `getPaymentToken` method with the relevant parameters:
 
     PayliveConnector connector = new PayliveConnector();
     string token = connector.getPaymentToken(orderId, subTotal, shipping, tax, total, "testing connector module", "another comment", orderItems);
