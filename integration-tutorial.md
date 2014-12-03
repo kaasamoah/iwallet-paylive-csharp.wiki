@@ -35,7 +35,7 @@ To actually make send a request to iWallet, just create a new instance of the Pa
             
     OrderItem[] items = { item };
 
-Then, you call the `getPaymentToken` method with the relevant parameters:
+Then, you call the `getPaymentToken()` method with the relevant parameters:
 
     PayliveConnector connector = new PayliveConnector();
     string token = connector.getPaymentToken(orderId, subTotal, shipping, tax, total, "testing connector module", "another comment", orderItems);
